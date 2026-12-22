@@ -109,6 +109,16 @@ jobs:
       - name: Audit workflows (zizmor)
         run: uvx zizmor@1.31.1 --offline --format github .
 
+  # foundations' docs check (docs/repo-docs.md): links, forbidden text, plan headings and word budgets.
+  # Errors fail the job; set strict to true once the repository has no warnings.
+  docs:
+    permissions:
+      contents: read
+    uses: rtkelly-labs/foundations/.github/workflows/docs.yml@3e38382711311adc0ea879883e39c3e83f754eb8
+    with:
+      foundations-ref: 3e38382711311adc0ea879883e39c3e83f754eb8
+      strict: false
+
   # Runs only when someone starts the workflow by hand on main with `publish` ticked. It pushes just the
   # packages in the release plan (those with a new version), then tags each "<id>/v<version>" so the next
   # plan diffs against it. --skip-duplicate is a safety net for a rerun, not the selection mechanism.
